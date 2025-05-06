@@ -71,6 +71,30 @@ updateStmt := Link.
     WHERE(Link.Name.EQ(String("Bing")))
 ```
 
+### UPDATE with JOIN
+
+#### Postgres/CockroachDB/Sqlite
+
+```golang
+stmt := Staff.UPDATE(Staff.LastName).
+	SET(String("Paul")).
+	FROM(Address).
+	WHERE(AND(
+		Address.AddressID.EQ(Staff.AddressID),
+		Staff.StaffID.EQ(Int(1),
+		Address.City.NOT_EQ("London"),
+	))
+```
+
+#### MySQL/MariaDB
+
+```golang
+stmt := Staff.INNER_JOIN(Address, Address.AddressID.EQ(Staff.AddressID)).
+	UPDATE(Staff.LastName).
+	SET(String("Paul")).
+	WHERE(Staff.StaffID.EQ(Int(1)).AND(Address.City.NOT_EQ("London")))
+```
+
 ### Execute statement
 
 To execute update statement and get sql.Result:
