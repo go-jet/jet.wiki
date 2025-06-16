@@ -138,6 +138,11 @@ var MpaaRating = &struct {
 	NC17: postgres.NewEnumValue("NC-17"),
 }
 ```
+This enum can be used in expressions like:
+
+```golang
+Film.Rating.NOT_EQ(enum.MpaaRating.R)
+```
 
 ### Column list
 In addition to the generated `AllColumns`, `MutableColumns` and `DefaultColumns` lists, the developer can create new `ColumnList`:
