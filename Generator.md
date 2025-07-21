@@ -34,7 +34,7 @@ Test jet generator can be found in the PATH.
 
 $ jet -h
 
-Jet generator 2.8.0
+Jet generator v2.13.0
 
 Usage:
   -source
@@ -67,21 +67,40 @@ Usage:
   -sslmode
         Whether or not to use SSL. Used only if dsn is not set. (optional)(default "disable")(PostgreSQL only)
   -path
-        Destination dir for files generated.
+        Destination directory for files generated.
   -ignore-tables
-        Comma-separated list of tables to ignore
+        Comma-separated list of tables to ignore.
   -ignore-views
-        Comma-separated list of views to ignore
+        Comma-separated list of views to ignore.
   -ignore-enums
-        Comma-separated list of enums to ignore
+        Comma-separated list of enums to ignore.
+  -skip-model
+        Skip model generation.
+  -skip-sql-builder
+        Skip SQL builder generation.
+  -rel-model-path
+        Relative path for the Model files package from the destination directory.
+  -rel-table-path
+        Relative path for the Table files package from the destination directory.
+  -rel-view-path
+        Relative path for the View files package from the destination directory.
+  -rel-enum-path
+        Relative path for the Enum files package from the destination directory.
+  -tables
+        Comma-separated list of tables to generate.
+  -views
+        Comma-separated list of views to generate.
+  -enums
+        Comma-separated list of enums to generate.
 
-Example command:
+Example commands:
 
         $ jet -dsn=postgresql://jet:jet@localhost:5432/jetdb?sslmode=disable -schema=dvds -path=./gen
         $ jet -dsn=postgres://jet:jet@localhost:26257/jetdb?sslmode=disable -schema=dvds -path=./gen   #cockroachdb
         $ jet -source=postgres -dsn="user=jet password=jet host=localhost port=5432 dbname=jetdb" -schema=dvds -path=./gen
         $ jet -source=mysql -host=localhost -port=3306 -user=jet -password=jet -dbname=jetdb -path=./gen
         $ jet -source=sqlite -dsn="file://path/to/sqlite/database/file" -path=./gen
+        $ jet -source=sqlite -dsn="file://path/to/sqlite/database/file" -path=./gen -rel-model-path=./entity
 
 ```
 
