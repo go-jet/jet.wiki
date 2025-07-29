@@ -68,7 +68,8 @@ stmt := WITH(
 var resp []model.ProductLogs
 err = stmt.Query(tx, &resp)
 ```
-
+> [!Note]
+> More about CTE projection aliasing rules you can be found at [Sub-query](https://github.com/go-jet/jet/wiki/Subquery), since the same logic applies.
 
 #### MySQL and MariaDB Example
 
