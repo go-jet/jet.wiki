@@ -174,14 +174,14 @@ languages := LATERAL(
 ).AS("languages")
 
 stmt := SELECT(
-	Film.FilmID,
-	Film.Title,
-	languages.AllColumns(),
+        Film.FilmID,
+        Film.Title,
+        languages.AllColumns(),
     ).FROM(
-	Film, 
+        Film, 
         languages,
     ).WHERE(
-	Film.FilmID.EQ(Int(1))
+        Film.FilmID.EQ(Int(1))
     )
 ```
 
