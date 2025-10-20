@@ -284,3 +284,31 @@ It is also possible to:
     - [change type of the model field](https://github.com/go-jet/jet/blob/f2e4b8551c48b97d0cd2d3deff47dc1b2aa2f04e/tests/postgres/generator_template_test.go#L316),   
     - [change type of sql builder column](https://github.com/go-jet/jet/blob/f2e4b8551c48b97d0cd2d3deff47dc1b2aa2f04e/tests/postgres/generator_template_test.go#L359)  
 
+
+### Customizing the Model Generator with Generic Types
+
+When a generic type's subtype is a standard Go type, you can use the
+`template.NewType` function to customize model field type. For example:
+
+```golang
+switch defaultTableModelField.Type.Name {
+case "*string":
+	defaultTableModelField.Type = template.NewType(sql.Null[string]{})
+....	
+}
+```
+
+However, if the generic type’s subtype is not a standard Go type,
+you must manually construct the `Type` struct instead:
+
+```golang
+switch defaultTableModelField.Type.Name {
+case "*uuid.UUID":
+	defaultTableModelField.Type = template.Type{
+		ImportPath:            "database/sql",
+		Name:                  "sql.Null[uuid.UUID]",
+		AdditionalImportPaths: []string{"github.com/google/uuid"},
+}
+
+```
+
